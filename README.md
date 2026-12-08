@@ -12,7 +12,7 @@ TypeScript client for Keon Runtime. Client validation and transport retries do n
 
 ## 🎯 Core Principles
 
-1. **Proposed verification scope:** check that `KeonClient.execute` rejects a missing receipt identifier before calling its configured gateway.
+1. **Exercised in one unit test:** in `packages/sdk/tests/receipt-requirement.test.ts` (`rejects execute with receipt missing receiptId`), a default-configured `KeonClient.execute` threw `MissingReceiptError` for a receipt with no `receiptId`. The test does not check that the gateway was not called. This is a client-side check in one test; it does not establish server-side authorization.
 2. A correlation identifier does not establish authority or deduplicate an effect.
 3. Treat an ambiguous remote outcome as unknown; retries are not proof of a single effect.
 

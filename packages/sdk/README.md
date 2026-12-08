@@ -27,7 +27,7 @@ const result = await client.decideAndExecute({
 
 ## Features
 
-- **Client validation** — see the [proposed verification scope](../../README.md#-core-principles) for the execution request check.
+- **Client validation** — see the [one unit-tested client check](../../README.md#-core-principles) on the execution request; it is not a server-side control.
 - **Transport retries** — retry limits are not an execution idempotency guarantee.
 - ✅ **Structured errors** - Typed exceptions for precise error handling
 - ✅ **Runtime validation** - Zod-based schema validation
