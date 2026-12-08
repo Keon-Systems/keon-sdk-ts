@@ -1,6 +1,6 @@
 # @keon/sdk
 
-TypeScript SDK for Keon Runtime - Governance-first execution platform.
+TypeScript client for Keon Runtime. Client-side checks are not server authorization or evidence of an effect.
 
 See the [main README](../../README.md) for complete documentation.
 
@@ -27,8 +27,8 @@ const result = await client.decideAndExecute({
 
 ## Features
 
-- ✅ **Safe by default** - Execute requires receipt, CorrelationId validated
-- ✅ **Automatic retries** - Bounded retries with exponential backoff
+- **Client validation** — see the [proposed verification scope](../../README.md#-core-principles) for the execution request check.
+- **Transport retries** — retry limits are not an execution idempotency guarantee.
 - ✅ **Structured errors** - Typed exceptions for precise error handling
 - ✅ **Runtime validation** - Zod-based schema validation
 - ✅ **TypeScript first** - Full type safety and IntelliSense
