@@ -8,16 +8,13 @@
 
 > **Powered by [OMEGA](https://github.com/omega-brands). Governed by [Keon](https://github.com/Keon-Systems).**
 
-> **Governance-first execution platform** - Law before action, safety by default
-
-Safe-by-default TypeScript client for Keon Runtime with strict validation, automatic retries, and structured error handling.
+TypeScript client for Keon Runtime. Client validation and transport retries do not establish server-side authorization, effect mediation, or idempotent execution.
 
 ## 🎯 Core Principles
 
-1. **Law before execution** - Every action requires a policy decision
-2. **Execute requires receipt** - Hard fail if `DecisionReceiptId` is absent
-3. **CorrelationId is mandatory** - Canonical format: `t:<TenantId>|c:<uuidv7>`
-4. **Bounded retries** - Automatic retries for transient failures with exponential backoff
+1. **Exercised in one unit test:** in `packages/sdk/tests/receipt-requirement.test.ts` (`rejects execute with receipt missing receiptId`), a default-configured `KeonClient.execute` threw `MissingReceiptError` for a receipt with no `receiptId`. The test does not check that the gateway was not called. This is a client-side check in one test; it does not establish server-side authorization.
+2. A correlation identifier does not establish authority or deduplicate an effect.
+3. Treat an ambiguous remote outcome as unknown; retries are not proof of a single effect.
 
 ## 📦 Installation
 
@@ -176,7 +173,7 @@ await client.decide({
 
 #### execute()
 
-Execute an action with a decision receipt.
+Submit an execution request with a decision receipt. A client acceptance is not server authorization or evidence of an effect.
 
 ```typescript
 await client.execute({
@@ -219,6 +216,8 @@ await client.decideAndExecute({
 **Throws:** Same as `execute()`
 
 ### Retry Policy
+
+Do not infer that retrying an effect is safe from the client policy. That requires an independently established server-side idempotency and reconciliation contract.
 
 ```typescript
 // Default retry policy (3 attempts with exponential backoff)
